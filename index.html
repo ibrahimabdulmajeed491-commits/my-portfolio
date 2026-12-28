@@ -74,7 +74,29 @@
 }
 
 nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
     margin: 20px;
+    padding: 18px;
+    background: #111111;
+    border: 1px solid gold;
+    border-radius: 12px;
+}
+
+nav a {
+    color: gold;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: white;
+    transform: translateY(-3px);
 }
 
 nav a {
@@ -286,6 +308,139 @@ footer p {
         color: black;
     }
 }
+
+.hero-content {
+    text-align: center;
+    padding: 80px 20px;
+    margin: 25px 15px;
+    background: linear-gradient(135deg, #080808, #1a1030, #080808);
+    border: 1px solid gold;
+    border-radius: 15px;
+}
+
+.hero-content h2 {
+    color: gold;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero-content h3 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 12px 25px;
+    margin: 8px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.hero-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 20px;
+}
+
+.project-card {
+    background: #151515;
+    border: 1px solid gold;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+}
+
+.project-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.project-card h3 {
+    color: gold;
+    margin: 15px 0;
+}
+
+.project-card p {
+    color: white;
+    line-height: 1.6;
+}
+
+/* Mobile Responsive Design */
+@media screen and (max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-content {
+        padding: 45px 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-content h3 {
+        font-size: 19px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card img {
+        height: auto;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeIn 1.2s ease;
+}
 </style>
 
 <body>
@@ -297,11 +452,23 @@ footer p {
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
+    <a href="#services">Services</a>
     <a href="#contact">Contact</a>
 </nav>
     <button id="theme-toggle">Light Mode</button>
 
-    <p>Welcome to my creative world!</p>
+   <div class="hero-content">
+    <h2>Hello, I'm Ibrahim</h2>
+    <h3>Web Developer & Graphic Designer</h3>
+
+    <p>
+        I create beautiful designs and modern websites
+        that bring ideas to life.
+    </p>
+
+    <a href="#projects" class="hero-btn">View My Work</a>
+    <a href="#contact" class="hero-btn">Contact Me</a>
+</div>
 </header>
 
     <section id="home">
@@ -357,7 +524,7 @@ footer p {
     <footer>
         <p>My Portfolio | Created by Ibrahim</p>
     </footer>
-    
+
 <button onclick="window.print()" id="download-btn">
     Download Portfolio as PDF
 </button>
@@ -395,7 +562,7 @@ footer p {
             letterIndex++;
             setTimeout(typeLetter, 120);
         }
-    }
+    } 
 
     typeLetter();
 </script>
