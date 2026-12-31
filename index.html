@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio</title>
 
     <style>
@@ -125,11 +125,31 @@ nav a:hover {
 }
 
 #contact {
-    background-color: #1a1a1a;
-    padding: 40px 20px;
+   background:
+    radial-gradient(circle at top right, rgba(255, 215, 0, 0.12), transparent 40%),
+    linear-gradient(135deg, #080808, #1a1a1a);
+    padding: 50px 20px;
     margin: 30px 20px;
-    border-radius: 12px;
+    border: 1px solid gold;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.08);
+    opacity: 0;
+animation: contactFade 1.2s ease forwards;
 }
+
+#contact h2 {
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+#contact p {
+    color: white;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
 body.light-mode {
         background-color: white;
         color: black;
@@ -287,7 +307,7 @@ footer p {
     #theme-toggle,
     #download-btn,
     .footer-socials {
-        display: none;
+        display: block;
     }
 
     section {
@@ -311,39 +331,36 @@ footer p {
 
 .hero-content {
     text-align: center;
-    padding: 80px 20px;
+    padding: 100px 20px;
     margin: 25px 15px;
     background: linear-gradient(135deg, #080808, #1a1030, #080808);
     border: 1px solid gold;
-    border-radius: 15px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
 }
 
 .hero-content h2 {
     color: gold;
-    font-size: 42px;
-    margin-bottom: 10px;
-}
-
-.hero-content h3 {
-    color: white;
-    font-size: 24px;
-    margin-bottom: 20px;
+    font-size: 46px;
+    margin-bottom: 15px;
+    font-weight: bold;
 }
 
 .hero-content p {
     color: white;
-    font-size: 18px;
-    line-height: 1.7;
-    margin-bottom: 30px;
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 20px auto 35px;
+    max-width: 650px;
 }
 
 .hero-btn {
     display: inline-block;
     background: gold;
     color: black;
-    padding: 12px 25px;
+    padding: 14px 28px;
     margin: 8px;
-    border-radius: 25px;
+    border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
     transition: 0.3s ease;
@@ -351,9 +368,9 @@ footer p {
 
 .hero-btn:hover {
     background: white;
+    color: black;
     transform: translateY(-4px);
 }
-
 .project-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -424,6 +441,33 @@ footer p {
     .project-card img {
         height: auto;
     }
+
+ .menu-toggle {
+    display: block;
+    position: relative;
+    z-index: 1001;
+    margin: 10px auto;
+    background: gold;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.nav-links.active {
+    display: flex;
+}
 }
 
 @keyframes fadeIn {
@@ -441,25 +485,872 @@ footer p {
 .hero-content {
     animation: fadeIn 1.2s ease;
 }
+
+#services h2 {
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+#services {
+    padding: 50px 20px;
+    margin: 30px 15px;
+    background: linear-gradient(135deg, #111111, #1a1a1a);
+    border: 1px solid gold;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.08);
+}
+
+.service-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    border-radius: 12px;
+    transition: 0.3s ease;
+    opacity: 0;
+    animation: serviceFade 1s ease forwards;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 15px gold,
+                0 0 30px rgba(255, 215, 0, 0.5);
+    border-color: gold;
+}
+
+.service-card h3 {
+    color: gold;
+}
+
+.service-card p {
+    color: white;
+    line-height: 1.6;
+}
+
+.service-btn {
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.service-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+    .footer-socials a {
+    color: gold;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: white;
+    text-shadow: 0 0 10px gold;
+}
+}
+
+#contact a {
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+#contact a:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+#contact a {
+    animation: whatsappGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes whatsappGlow {
+    from {
+        box-shadow: 0 0 5px gold;
+    }
+    to {
+        box-shadow: 0 0 20px gold,
+                    0 0 30px rgba(255, 215, 0, 0.5);
+    }
+}
+
+footer {
+    background: #111111;
+    color: gold;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+    border-top: 1px solid gold;
+    font-size: 15px;
+    box-shadow: 0 -5px 20px rgba(255, 215, 0, 0.2);
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer p:hover {
+    text-shadow: 0 0 8px gold,
+                 0 0 15px gold;
+    transition: 0.3s ease;
+}
+
+.back-to-top {
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 20px;
+    transition: 0.3s ease;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 1000;
+    transition: 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #111111;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+transition: opacity 0.8s ease;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid #333333;
+    border-top: 5px solid gold;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+#loader h2 {
+    color: gold;
+    margin-top: 20px;
+    text-align: center;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+#typing::after {
+    content: "|";
+    color: gold;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+#skills {
+    padding: 50px 20px;
+    margin: 30px 15px;
+    background: linear-gradient(135deg, #111111, #1a1a1a);
+    border: 1px solid gold;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.08);
+    text-align: center;
+    position: relative;
+overflow: hidden;
+}
+
+#skills h2 {
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+#skills p {
+    color: white;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.skill-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 15px gold,
+                0 0 30px rgba(255, 215, 0, 0.5);
+    border-color: gold;
+}
+
+.skill-card h3 {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 10px;
+    background: #333333;
+    border-radius: 10px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: gold;
+    border-radius: 10px;
+}
+
+.html {
+    width: 100%;
+}
+
+.css {
+    width: 100%;
+}
+
+.javascript {
+    width: 100%;
+}
+
+.graphic {
+    width: 100%;
+}
+
+.social {
+    width: 100%;
+}
+
+.skill-card {
+    opacity: 0;
+    animation: skillFade 1s ease forwards;
+}
+
+.skill-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.skill-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.skill-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.skill-card:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+.skill-card:nth-child(5) {
+    animation-delay: 1s;
+}
+
+@keyframes skillFade {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skill-card {
+    opacity: 0;
+}
+
+.skill-card.show-skill {
+    animation: skillFade 1s ease forwards;
+}
+
+.skill-progress {
+    width: 0;
+    transition: width 1.5s ease;
+}
+
+.skill-card.show-skill .skill-progress {
+    width: 100%;
+}
+
+#skills::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 215, 0, 0.08),
+        transparent
+    );
+    animation: goldLight 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes goldLight {
+    from {
+        left: -100%;
+    }
+    to {
+        left: 150%;
+    }
+}
+
+.skill-card:hover h3 {
+    text-shadow: 0 0 8px gold,
+                 0 0 15px gold;
+    transition: 0.3s ease;
+}
+
+.service-card:hover h3 {
+    text-shadow: 0 0 8px gold,
+                 0 0 15px gold;
+    transition: 0.3s ease;
+}
+
+@keyframes serviceFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.service-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.service-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.service-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.service-card:nth-child(4) {
+    animation-delay: 0.8s;
+}
+
+@keyframes contactFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-toggle {
+    display: none;
+    background: gold;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    font-size: 25px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+@media screen and (max-width: 768px) {
+    .menu-toggle {
+        display: block !important;
+        position: relative;
+        z-index: 1001;
+        margin: 10px auto;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin: 10px auto;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+        padding: 20px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+
+    .hero-content {
+        padding: 55px 15px;
+        margin: 15px 10px;
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .hero-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+        margin: 6px;
+    }
+
+}
+
+#about {
+    background: linear-gradient(135deg, #080808, #1a1030);
+    padding: 70px 25px;
+    margin: 30px 20px;
+    border: 1px solid gold;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#about h2 {
+    color: gold;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.about-content p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+@media screen and (max-width: 768px) {
+    #about {
+        padding: 45px 15px;
+        margin: 20px 10px;
+    }
+
+    #about h2 {
+        font-size: 28px;
+    }
+
+    .about-content p {
+        font-size: 16px;
+    }
+}
+
+#projects {
+    text-align: center;
+    padding: 70px 20px;
+    margin: 30px 15px;
+}
+
+#projects h2 {
+    color: gold;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.projects-intro {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.project-card {
+    background: linear-gradient(135deg, #111, #1a1030);
+    border: 1px solid gold;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.project-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    color: gold;
+    margin-bottom: 12px;
+}
+
+.project-info p {
+    color: white;
+    line-height: 1.6;
+}
+
+@media screen and (max-width: 768px) {
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    #projects h2 {
+        font-size: 28px;
+    }
+
+    .project-card img {
+        height: 220px;
+    }
+}
+
+#skills {
+    text-align: center;
+    padding: 70px 20px;
+    margin: 30px 15px;
+}
+
+#skills h2 {
+    color: gold;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.skills-intro {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.skill-card {
+    background: linear-gradient(135deg, #111, #1a1030);
+    border: 1px solid gold;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.2);
+}
+
+.skill-card h3 {
+    color: gold;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: white;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 10px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: gold;
+    border-radius: 10px;
+}
+
+.css {
+    width: 70%;
+}
+
+.javascript {
+    width: 45%;
+}
+
+.graphic {
+    width: 85%;
+}
+
+.social {
+    width: 80%;
+}
+
+@media screen and (max-width: 768px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    #skills h2 {
+        font-size: 28px;
+    }
+}
+
+#services {
+    text-align: center;
+    padding: 70px 20px;
+    margin: 30px 15px;
+}
+
+#services h2 {
+    color: gold;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.services-intro {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.service-card {
+    background: linear-gradient(135deg, #111, #1a1030);
+    border: 1px solid gold;
+    border-radius: 15px;
+    padding: 30px 20px;
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.service-card h3 {
+    color: gold;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: white;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.service-btn {
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.service-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+@media screen and (max-width: 768px) {
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+
+    #services h2 {
+        font-size: 28px;
+    }
+}
+
+.footer {
+    background: #080808;
+    border-top: 1px solid gold;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 40px;
+}
+
+.footer h2 {
+    color: gold;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.footer-socials a {
+    color: gold;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.footer-socials a:hover {
+    color: white;
+}
+
+.copyright {
+    font-size: 14px;
+    color: #aaa !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 </style>
 
 <body>
 
+<div id="loader">
+    <div class="spinner"></div>
+    <h2>Welcome to Ibrahim's Portfolio</h2>
+</div>
+
    <header>
     <h1>My Portfolio</h1>
 
-   <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+   <nav class="navbar">
+    <button class="menu-toggle" id="menu-toggle">
+        ☰
+    </button>
+
+    <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
 </nav>
     <button id="theme-toggle">Light Mode</button>
 
    <div class="hero-content">
     <h2>Hello, I'm Ibrahim</h2>
-    <h3>Web Developer & Graphic Designer</h3>
+    <h2><span id="typing"></span></h2>
 
     <p>
         I create beautiful designs and modern websites
@@ -482,9 +1373,27 @@ footer p {
         </button>
     </section>
 
-    <section id="about">
+   <section id="about">
     <h2>About Me</h2>
-    <p>I love creating beautiful designs and learning new technologies.</p>
+
+    <div class="about-content">
+        <p>
+            Hello! I'm Ibrahim, a passionate graphic designer
+            and aspiring web developer.
+
+            I enjoy creating beautiful designs, building
+            modern websites, and bringing creative ideas
+            to life through technology.
+
+            I'm always learning new skills, exploring
+            creative possibilities, and improving my
+            ability to deliver quality digital experiences.
+        </p>
+
+        <a href="#contact" class="hero-btn">
+            Let's Work Together
+        </a>
+    </div>
 </section>
 
     <section>
@@ -494,31 +1403,60 @@ footer p {
         <p>HTML and CSS</p>
     </section>
 
-   <section id="projects">
-    <h2>My Projects</h2>
-    <p>Here are some of my graphic design works.</p>
+  <section id="projects">
+
+    <h2>My Creative Projects</h2>
+
+    <p class="projects-intro">
+        Explore some of my creative designs and visual projects.
+    </p>
 
     <div class="project-container">
 
         <div class="project-card">
-            <img src="Image/design 1.jpg" alt="Design 1">
-            <h3>Project 1</h3>
-            <p>Creative graphic design.</p>
+            <img src="Image/design 1.jpg"
+                 alt="Graphic design project 1"
+                 loading="lazy">
+
+            <div class="project-info">
+                <h3>Creative Design</h3>
+                <p>
+                    An eye-catching graphic design created
+                    with creativity and attention to detail.
+                </p>
+            </div>
         </div>
 
         <div class="project-card">
-            <img src="Image/design 2.jpg" alt="Design 2">
-            <h3>Project 2</h3>
-            <p>Professional visual design.</p>
+            <img src="Image/design 2.jpg"
+                 alt="Graphic design project 2"
+                 loading="lazy">
+
+            <div class="project-info">
+                <h3>Visual Branding</h3>
+                <p>
+                    A professional visual concept designed
+                    to communicate a strong message.
+                </p>
+            </div>
         </div>
 
         <div class="project-card">
-            <img src="Image/design 3.jpg" alt="Design 3">
-            <h3>Project 3</h3>
-            <p>Creative artwork.</p>
+            <img src="Image/design 3.jpg"
+                 alt="Graphic design project 3"
+                 loading="lazy">
+
+            <div class="project-info">
+                <h3>Digital Artwork</h3>
+                <p>
+                    A creative artwork showcasing imagination
+                    and visual design skills.
+                </p>
+            </div>
         </div>
 
     </div>
+
 </section>
 
     <footer>
@@ -528,13 +1466,137 @@ footer p {
 <button onclick="window.print()" id="download-btn">
     Download Portfolio as PDF
 </button>
-   <section id="contact">
-    <h2>Contact Me</h2>
-    <p>Interested in working with me? Get in touch!</p>
+<section id="skills">
 
-    <a href="https://wa.me/2349043944381" target="_blank">
-        Message me on WhatsApp
-    </a>
+    <h2>My Professional Skills</h2>
+
+    <p class="skills-intro">
+        These are some of the creative and technical skills
+        I use to bring ideas to life.
+    </p>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Styling beautiful and responsive websites.</p>
+            <div class="skill-bar">
+                <div class="skill-progress css"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Adding interactive features to websites.</p>
+            <div class="skill-bar">
+                <div class="skill-progress javascript"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>Graphic Design</h3>
+            <p>Creating beautiful and creative visual designs.</p>
+            <div class="skill-bar">
+                <div class="skill-progress graphic"></div>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <h3>Social Media Design</h3>
+            <p>Designing attractive social media graphics.</p>
+            <div class="skill-bar">
+                <div class="skill-progress social"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+   <section id="services">
+
+    <h2>What I Offer</h2>
+
+    <p class="services-intro">
+        I provide creative and digital solutions
+        to help bring your ideas to life.
+    </p>
+
+    <div class="services-container">
+
+        <div class="service-card">
+            <h3>💻 Web Development</h3>
+            <p>
+                I build modern, responsive and
+                user-friendly websites.
+            </p>
+            <a href="#contact" class="service-btn">Contact Me</a>
+        </div>
+
+        <div class="service-card">
+            <h3>🎨 Graphic Design</h3>
+            <p>
+                I create beautiful and professional
+                visual designs.
+            </p>
+            <a href="#contact" class="service-btn">Contact Me</a>
+        </div>
+
+        <div class="service-card">
+            <h3>📱 Social Media Design</h3>
+            <p>
+                I design attractive graphics for
+                social media platforms.
+            </p>
+            <a href="#contact" class="service-btn">Contact Me</a>
+        </div>
+
+        <div class="service-card">
+            <h3>🌐 Website Design</h3>
+            <p>
+                I create clean, modern and
+                professional website layouts.
+            </p>
+            <a href="#contact" class="service-btn">Contact Me</a>
+        </div>
+
+    </div>
+
+</section>
+<section id="contact">
+
+    <h2>Let's Work Together</h2>
+
+    <p class="contact-intro">
+        Have a project in mind? I'd love to hear from you.
+        Feel free to contact me through my social platforms.
+    </p>
+
+    <div class="contact-container">
+
+        <a href="https://web.facebook.com/profile.php?id=61584127895747"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="contact-btn">
+            Facebook
+        </a>
+
+        <a href="https://www.instagram.com/dahhmajee/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="contact-btn">
+            Instagram
+        </a>
+
+        <a href="https://wa.me/2349043944381"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="contact-btn">
+            WhatsApp
+        </a>
+
+    </div>
+
 </section>
 
 <script>
@@ -578,6 +1640,103 @@ footer p {
        <a href="https://www.instagram.com/dahhmajee/" target="_blank">Instagram</a>
       <a href="https://wa.me/2349043944381" target="_blank">WhatsApp</a>
     </div>
+
+<a href="#home" class="back-to-top">↑ Back to Top</a>
+
+<footer>
+    <p>© <span id="year"></span> Ibrahim. All Rights Reserved.</p>
+    <p>Designed and Developed by Ibrahim</p>
 </footer>
+
+<script>
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        document.getElementById("loader").style.opacity = "0";
+
+        setTimeout(function() {
+            document.getElementById("loader").style.display = "none";
+        }, 800);
+
+    }, 2000);
+});
+</script>
+
+<script>
+const roles = [
+    "Web Developer",
+    "Graphic Designer",
+    "Social Media Designer"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const typingElement = document.getElementById("typing");
+    const currentRole = roles[roleIndex];
+
+    if (!typingElement) return;
+
+    if (deleting) {
+        typingElement.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+    } else {
+        typingElement.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+    }
+
+    if (!deleting && charIndex === currentRole.length) {
+        deleting = true;
+        setTimeout(typeEffect, 1500);
+        return;
+    }
+
+    if (deleting && charIndex === 0) {
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+    }
+
+    setTimeout(typeEffect, deleting ? 60 : 100);
+}
+
+typeEffect();
+</script>
+
+<script>
+const skillCards = document.querySelectorAll(".skill-card");
+
+const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.remove("show-skill");
+
+            void entry.target.offsetWidth;
+
+            entry.target.classList.add("show-skill");
+        }
+    });
+}, {
+    threshold: 0.3
+});
+
+skillCards.forEach((card) => {
+    skillObserver.observe(card);
+});
+</script>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+});
+</script>
+
 </body>
 </html>
