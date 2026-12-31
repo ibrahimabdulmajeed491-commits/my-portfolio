@@ -1320,6 +1320,28 @@ html {
     scroll-behavior: smooth;
 }
 
+#theme-toggle {
+    background: linear-gradient(145deg, #21163b, #080808);
+    color: #ffd700;
+    border: 1px solid #ffd700;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+#theme-toggle:hover {
+    background: #ffd700;
+    color: #080808;
+    transform: rotate(25deg) scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
 </style>
 
 <body>
@@ -1346,7 +1368,9 @@ html {
         <a href="#contact">Contact</a>
     </div>
 </nav>
-    <button id="theme-toggle">Light Mode</button>
+   <button id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+    ☀
+</button>
 
    <div class="hero-content">
     <h2>Hello, I'm Ibrahim</h2>
@@ -1602,15 +1626,19 @@ html {
 <script>
     const themeButton = document.getElementById("theme-toggle");
 
-    themeButton.addEventListener("click", function() {
-        document.body.classList.toggle("light-mode");
+themeButton.addEventListener("click", function() {
+    document.body.classList.toggle("light-mode");
 
-        if (document.body.classList.contains("light-mode")) {
-            themeButton.textContent = "Dark Mode";
-        } else {
-            themeButton.textContent = "Light Mode";
-        }
-    });
+    if (document.body.classList.contains("light-mode")) {
+        themeButton.innerHTML = "☾";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+        themeButton.setAttribute("title", "Switch to dark mode");
+    } else {
+        themeButton.innerHTML = "☀";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+        themeButton.setAttribute("title", "Switch to light mode");
+    }
+});
 </script>
 
 <script>
